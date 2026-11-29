@@ -242,8 +242,8 @@ const EN = {
   "書き出し / 読込": "Export / Import", "コピー": "Copy", "この内容を読み込む": "Import this", "コピーしました": "Copied", "読み込みました": "Imported",
   "「枚数 カード名 [カードID]」形式。カッコや#の違い、枚数が後ろ（×4・4枚）、カード番号だけ（HB01-002）でも読めます。IDがなければカード名で照合します（同名が複数あるときは通常レアを優先）。": "Format: \"count name [card ID]\". Different brackets or #, the count at the end (×4), or just the card number (HB01-002) also work. Without an ID, cards are matched by name (regular rarity first when there are several).",
   "名前だけで選んだカード": "Cards picked by name", "カードIDがなかったので、名前から選びました。印のある行は、レア違いや収録先違いもあるカードです。違っていたらデッキで入れ替えてください。": "These lines had no card ID, so the card was picked by name. Marked lines also exist in other rarities or sets — swap them in the deck if needed.",
-  "読み込めなかった行": "Lines not imported", "もう一度押すと終了します": "Press back again to exit",
-  "更新履歴": "Change log", "全部見る": "See all", "← 戻る": "← Back", "詳しく": "Details", "更新履歴は日本語のみです。": "The change log is only in Japanese.", "次の行はカードが見つからなかったので、読み込んでいません。": "No card was found for these lines, so they were skipped.",
+  "読み込めなかった行": "Lines not imported", "お問い合わせ": "Contact", "不具合の報告や要望はこちらから": "Bug reports and requests", "X で連絡する": "Contact on X", "フォームで送る": "Send via form", "もう一度押すと終了します": "Press back again to exit",
+  "更新履歴": "Change log", "全部見る": "See all", "← 戻る": "← Back", "詳しく": "Details", "v1.9 より前の更新履歴は日本語のみです。": "Entries before v1.9 are in Japanese only.", "次の行はカードが見つからなかったので、読み込んでいません。": "No card was found for these lines, so they were skipped.",
   "選択しました。Ctrl+Cでコピーしてください": "Selected. Press Ctrl+C to copy", "選択しました。コピーしてください": "Selected. Copy it manually",
   "所持カード 書き出し / 読込": "Collection Export / Import", "この内容で上書き": "Replace with this",
   // 所持カード
