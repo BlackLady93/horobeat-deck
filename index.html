@@ -27,6 +27,8 @@ button,select,input{font:inherit;color:inherit}
 header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0f0d0c}
 /* iPhoneの時計の部分・画面の左右のふち（横向き）にかからないように */
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0f0d0c;z-index:85;pointer-events:none}
+/* iPhoneのアプリで中身が短い画面のとき、下のメニューが浮かないように（時計の部分のぶん高さを足す） */
+html{min-height:calc(100% + env(safe-area-inset-top))}
 header{padding-top:calc(10px + env(safe-area-inset-top));padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
 header h1{font-size:18px;margin:0;letter-spacing:.08em}
 header h1 span{color:var(--accent)}
