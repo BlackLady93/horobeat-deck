@@ -161,6 +161,20 @@ window.EFFECT_EN = {
 "●ダブルダメージ（バトルに勝ったなら、相手プレイヤーに1ではなく2ダメージ与える）": "● Double Damage (If this Horobito wins a Battle, it deals 2 damage to the opponent instead of 1.)",
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
+// ---- HB-SD03（発売前・仮） ----
+"●このホロビトがダウンしたとき、カードを1枚引く。": "● When this Horobito becomes Down, draw 1 card.",
+"●このホロビトが出たとき、自分のホロビトを1体選び、1ダメージを与える。": "● When you summon this Horobito, choose 1 of your Horobito and deal 1 damage to it.",
+"●このホロビトが出たとき、自分のギャングのホロビトを1体選び、1ダメージを与えてもよい。そうしたなら、カードを2枚引く。": "● When you summon this Horobito, you may choose 1 of your Gang Horobito and deal 1 damage to it. If you do, draw 2 cards.",
+"・このバトルが終わったとき、自分のエナを2枚選ぶ。それを未使用にする。": "- When this Battle ends, choose 2 of your Energy. Make them unused.",
+"●このホロビトが破壊されたとき、このカードを墓地に置くかわりに自分のエナゾーンに使用済みで置く。": "● When this Horobito is destroyed, put this card into your Energy Zone as used instead of putting it into your Trash.",
+"●このホロビトが出たとき、自分のギャングのホロビトを1体選び、1ダメージを与えてもよい。そうしたなら、自分の青のエナを1枚選び、未使用にする。": "● When you summon this Horobito, you may choose 1 of your Gang Horobito and deal 1 damage to it. If you do, choose 1 of your Blue Energy and make it unused.",
+"●このホロビトがダウンしたとき、手札からワザを1枚選び、捨ててもよい。そうしたなら、自分の青のエナを2枚選び、未使用にする。": "● When this Horobito becomes Down, you may choose 1 Technique from your hand and discard it. If you do, choose 2 of your Blue Energy and make them unused.",
+"●共鳴：スパイダー（このワザを使うホロビトの種族がスパイダーであるなら、このワザは以下の効果を得る）": "● Resonance: Spider (If the Horobito using this Technique is a Spider, this Technique gains the following ability.)",
+"・このバトルが終わったとき、このラウンド中に自分のホロビトが破壊されているなら、このカードを自分のエナゾーンに使用済みで置く。": "- When this Battle ends, if one of your Horobito was destroyed this Round, put this card into your Energy Zone as used.",
+"●エナ詠み青7（自分のエナゾーンに青のエナが7枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Blue 7 (If you have 7 or more Blue Energy in your Energy Zone, this Horobito gains the following ability.)",
+"・このホロビトのバトルが始まったとき、山札の一番上のカードをエナゾーンに未使用で置く。": "- When this Horobito's Battle starts, put the top card of your deck into your Energy Zone as unused.",
+"●このワザを使ったとき、自分のエナを1枚選び、手札に戻してもよい。そうしたなら、手札からカードを1枚選び、自分のエナゾーンに使用済みで置く。": "● When you use this Technique, you may choose 1 of your Energy and return it to your hand. If you do, choose 1 card from your hand and put it into your Energy Zone as used.",
+"●このホロビトのバトルが始まったとき、自分の墓地にあるコスト2の青のワザを1枚選び、使用してもよい。": "● When this Horobito's Battle starts, you may choose 1 Blue Technique with cost 2 in your Trash and use it.",
 "●自分のホロビトが4体以上いるなら、このホロビトのパワーを+3000する。": "● If you have 4 or more Horobito on your Lines, this Horobito gets +3000 Power.",
 "●このワザを使ったとき、このホロビトを回復する。": "● When you use this Technique, Recover this Horobito.",
 "●このホロビトの下にカードが2枚以上あるなら、このホロビトのパワーを+2000する。": "● If this Horobito has 2 or more cards underneath it, it gets +2000 Power."
@@ -177,6 +191,8 @@ const SETS_EN = {
   "拡張パック第一弾 ホロビート": "Booster Pack Vol.1",
   "スタートデッキ レオジン 赤": "Starter Deck Leojin Red",
   "スタートデッキ 不死火 緑": "Starter Deck Shinazui Green",
+  "HB-SD03 スタートデッキ 八十雲 青（発売前・仮）": "Starter Deck Yazumo Blue (pre-release)",
+  "スタートデッキ 八十雲 青（発売前・仮）": "Starter Deck Yazumo Blue (pre-release)",
   "コロコロコミック付録デッキ2026 赤": "CoroCoro Comic Bonus Deck 2026 Red",
   "コロコロコミック付録デッキ2026 緑": "CoroCoro Comic Bonus Deck 2026 Green",
   "PRカード【HB-BP01 BOX特典】": "Promo: Booster Pack Vol.1 Box Bonus",
@@ -209,6 +225,7 @@ const EN = {
   "色": "Color", "タイプ": "Type", "コスト": "Cost", "レア": "Rarity",
   "収録先：すべて": "Set: all", "種族：すべて": "Tribe: all", "キーワード：すべて": "Keyword: all", "トリガー：すべて": "Trigger: all", "ブースト：すべて": "Boost: all",
   "条件クリア": "Clear filters", "同名カードをまとめる": "Group same-name cards", "4枚未満のカードだけ": "Only cards with fewer than 4",
+  "レア違いのカードの見え方などを、設定で選べるようになりました": "You can now choose how different rarities of a card are shown, and more, in Settings", "設定を開く": "Open Settings",
   "書き出し/読込": "Export / Import", "並び順": "Sort", "カード番号": "Card number", "パワー": "Power", "名前": "Name", "詳細": "Details",
   // デッキ構築
   "← 一覧へ": "← Decks", "保存": "Save", "画像出力": "Image", "試しに引く": "Test draw", "全削除": "Clear all",
@@ -274,6 +291,10 @@ const EN = {
   "勝": "W", "負": "L", "分": "D",
   // 画像出力
   "まとめる": "Group", "全部並べる": "Show all", "未所持を赤く": "Mark missing", "未所持を赤く：ON": "Mark missing: ON", "画像を保存": "Save image", "閉じる": "Close",
+  // 共有リンク
+  "共有": "Share", "Xでポスト": "Post on X", "リンクをコピー": "Copy link", "リンク": "Link", "リンクをコピーしました": "Link copied", "コピーできませんでした": "Couldn't copy",
+  "画像は［画像を保存］してから、ポストに添付してください": "To add the image, use [Save image] and attach it to your post", "共有できませんでした": "Couldn't share",
+  "共有されたデッキを開きました。残すときは［保存］を押してください": "Opened a shared deck. Press [Save] to keep it", "共有リンクを読み込めませんでした": "Couldn't read the shared link",
   "作成中…": "Creating…", "画面をタップでボタン表示／スクショして保存": "Tap to show buttons / take a screenshot to save",
   "画像を保存しました": "Image saved", "画像を作れませんでした。スクリーンショットで保存してください": "Couldn't create the image. Please take a screenshot instead", "読み込み中…": "Loading…",
   // QR
@@ -348,6 +369,7 @@ const P = [
   [/^✓ 保存済み（(.+)）$/, "✓ Saved ($1)"],
   [/^保存しました（現在(\d+)枚）$/, "Saved ($1 cards)"],
   [/^読み込みました（(\d+)(?:行|件)は認識できませんでした）$/, "Imported ($1 lines not recognized)"],
+  [/^共有されたデッキを開きました（(\d+)種のカードは認識できませんでした）$/, "Opened a shared deck ($1 cards not recognized)"],
   [/^最新 v([\d.]+)$/, "Latest v$1"],
   [/^所持(\d+)・計(\d+)$/, "Own $1 · Total $2"],
   [/^計(\d+)$/, "Total $1"],

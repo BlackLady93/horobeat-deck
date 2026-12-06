@@ -64,6 +64,10 @@ input[type=search]{width:220px}
 input[type=number]{width:54px}
 .resbar{padding:6px 14px;color:var(--muted);font-size:12px;display:flex;gap:12px;align-items:center}
 .resbar .sp{margin-left:auto}
+/* カードタブ：設定ができたことのお知らせ（1回閉じたら出さない） */
+.ctip{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:6px 14px 0;padding:8px 10px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;font-size:13px;line-height:1.5}
+.ctip[hidden]{display:none !important}.ctip .ctx{flex:1 1 auto;min-width:0}.ctip .btn{font-size:12px;padding:4px 10px;flex:none;white-space:nowrap}
+.ctip .ccl{flex:none;background:none;border:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
 .grid{flex:1;overflow:auto;padding:10px 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));min-width:0;gap:12px;align-content:start}
 .card{position:relative;min-width:0;cursor:pointer;border-radius:8px;transition:transform .08s}
 .card:hover{transform:translateY(-2px)}
@@ -392,6 +396,13 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
 #sheetWrap.portrait + #sheetBar .hint{display:none}
 #sheetWrap.portrait + #sheetBar #sSave{order:-1;flex:1 1 100%;font-size:17px;padding:12px;border-radius:999px}
 #sheetWrap.portrait + #sheetBar .btn:not(#sSave){flex:1 1 0;min-width:0;padding:9px 4px}
+/* 共有ボタン：スマホは［共有］、PCは［Xでポスト］ */
+@media (max-width:900px){ #sheetBar .pc-only{display:none !important} }
+@media (min-width:901px){ #sheetBar .mob-only{display:none !important} }
+#sheetBar .lk-s{display:none}#sheetWrap.portrait + #sheetBar .lk-l{display:none}#sheetWrap.portrait + #sheetBar .lk-s{display:inline}
+/* スマホ：1段目に［画像を保存］［共有］、2段目にほかのボタン */
+#sheetWrap.portrait + #sheetBar #sSave, #sheetWrap.portrait + #sheetBar #sShare{order:-1;flex:1 1 40% !important;min-width:0;font-size:17px !important;padding:12px !important;border-radius:999px}
+#sheetWrap.portrait + #sheetBar .btn:not(#sSave):not(#sShare){flex:1 1 20%;font-size:12px;padding:9px 2px !important;overflow:hidden;text-overflow:ellipsis}
 #sheetBar .hint{background:#000c;color:#fff;font-size:12px;padding:4px 10px;border-radius:6px;white-space:nowrap}
 @media (max-width:900px){ #sheetBar .hint{flex-basis:100%;text-align:center;white-space:normal} #sheetBar .btn{padding:8px 10px;font-size:13px} }
 .card img,.drow img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
@@ -490,7 +501,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.11</span>
+  <span class="ver">v1.12</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -559,7 +570,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.11</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.12</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -606,6 +617,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
       <div class="grp"><select id="fBoost"><option value="">ブースト：すべて</option><option value="1">あり</option><option value="0">なし</option></select></div>
       <div class="grp"><button class="btn" id="reset">条件クリア</button></div>
     </div>
+    <div class="ctip coll-only" id="cTip" hidden><span class="ctx">レア違いのカードの見え方などを、設定で選べるようになりました</span><button class="btn" id="cTipGo">設定を開く</button><button class="ccl" id="cTipX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="resbar">
       <span id="rescount"></span>
       <label class="build-only"><input type="checkbox" id="grpName" checked> 同名カードをまとめる</label>
@@ -670,6 +682,9 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
   <button class="btn" id="sGrp">まとめる</button>
   <button class="btn" id="sMiss">未所持を赤く</button>
   <button class="btn pri" id="sSave">画像を保存</button>
+  <button class="btn pri mob-only" id="sShare">共有</button>
+  <button class="btn pc-only" id="sPost">Xでポスト</button>
+  <button class="btn" id="sLink"><span class="lk-l">リンクをコピー</span><span class="lk-s">リンク</span></button>
   <button class="btn" id="sClose">閉じる</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -718,7 +733,7 @@ const $ = s => document.querySelector(s);
 
 /* ---------- 画像：ローカル img/ があれば優先、なければ公式URL ---------- */
 let useLocal = false;
-const imgSrc = c => useLocal ? "img/" + c.img.split("/").pop() : window.HB_IMG_BASE + c.img;
+const imgSrc = c => (useLocal || c.loc) ? "img/" + c.img.split("/").pop() : window.HB_IMG_BASE + c.img; // c.loc：発売前の仮カードはサイト内の絵
 function detectLocal(){
   return new Promise(res => {
     const t = new Image();
@@ -1849,6 +1864,7 @@ function showRecords(key){
 
 /* ---------- デッキシート（スクリーンショット用） ---------- */
 const SHEET_CREDIT = "BlackLady93";
+const SHEET_URL = "blacklady93.github.io/horobeat-deck"; // 画像を見た人がサイトに来られるように
 let sheetMiss = false, sheetBarTimer = null;
 let sheetGrouped = matchMedia("(max-width:900px)").matches; // スマホは最初からまとめ表示
 $("#sGrp").onclick = e => { e.stopPropagation(); sheetGrouped = !sheetGrouped; renderSheet(); showSheetBar(); };
@@ -1901,7 +1917,7 @@ function loadCardImg(c, forExport = true){
     const t = setTimeout(() => res(null), 20000);
     i.onload = () => { clearTimeout(t); res(i); };
     i.onerror = () => { clearTimeout(t); delete cache[c.id]; res(null); };
-    i.src = (useLocal || !forExport) ? imgSrc(c) : PROXY(window.HB_IMG_BASE + c.img);
+    i.src = (useLocal || c.loc || !forExport) ? imgSrc(c) : PROXY(window.HB_IMG_BASE + c.img);
   });
 }
 // カード欄に収まる並べ方：全部並べる＝10×5、まとめる＝枚数に合わせて最大サイズ
@@ -2026,7 +2042,10 @@ async function drawSheetCanvas({portrait = false, forExport = true} = {}){
     GX0 = LX; GY0 = pGrid.GY; GW = CW; GH = pGrid.gridH;
     x.fillStyle = AC; x.font = `700 30px ${SCRIPT_FONT}`; x.textBaseline = "alphabetic";
     x.fillText(`Created by ${SHEET_CREDIT}`, LX, H - 46);
-    x.fillStyle = MU; x.font = `16px ${FONT}`; x.textAlign = "right"; x.fillText(new Date().toLocaleDateString("ja-JP"), W - LX, H - 48); x.textAlign = "left";
+    x.textAlign = "right";
+    x.fillStyle = MU; x.font = `16px ${FONT}`; x.fillText(new Date().toLocaleDateString("ja-JP"), W - LX, H - 74);
+    x.fillStyle = AC; x.font = `600 17px ${FONT}`; x.fillText(SHEET_URL, W - LX, H - 50);
+    x.textAlign = "left";
     x.textBaseline = "top";
   } else {
     const LX = 40, LW = 300; let y = 38;
@@ -2039,8 +2058,9 @@ async function drawSheetCanvas({portrait = false, forExport = true} = {}){
     y = drawBadges(LX, y, LW, 19) + 22;
     drawHist(LX, y, LW, 250);
     x.fillStyle = AC; x.font = `700 30px ${SCRIPT_FONT}`; x.textBaseline = "alphabetic";
-    x.fillText("Created by", LX, H-110); x.fillText(SHEET_CREDIT, LX, H-74);
-    x.fillStyle = MU; x.font = `14px ${FONT}`; x.fillText(new Date().toLocaleDateString("ja-JP"), LX, H-48);
+    x.fillText("Created by", LX, H-134); x.fillText(SHEET_CREDIT, LX, H-98);
+    x.fillStyle = MU; x.font = `14px ${FONT}`; x.fillText(new Date().toLocaleDateString("ja-JP"), LX, H-72);
+    x.fillStyle = AC; x.font = `600 15px ${FONT}`; x.fillText(SHEET_URL, LX, H-48);
     x.textBaseline = "top";
     GX0 = LX + LW + 34; GY0 = 38; GW = W - 40 - GX0; GH = H - 76;
   }
@@ -2077,16 +2097,19 @@ async function drawSheetCanvas({portrait = false, forExport = true} = {}){
   cv._hits = hits; cv._S = S;
   return {cv, failed};
 }
+// 保存・共有する画像（スマホでもPCと同じ横長レイアウト）
+async function makeSheetFile(){
+  const {cv, failed} = await drawSheetCanvas({portrait: false, forExport: true});
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const fname = `${(deckName||"deck").replace(/[\\/:*?"<>|]/g,"_")}.png`;
+  return {blob, fname, failed, file: new File([blob], fname, {type:"image/png"})};
+}
 $("#sSave").onclick = async e => {
   e.stopPropagation();
   const btn = $("#sSave"); if (btn.disabled) return;
   btn.disabled = true; btn.textContent = "作成中…"; clearTimeout(sheetBarTimer);
   try {
-    // 保存する画像は、スマホでもPCと同じ横長レイアウト
-    const {cv, failed} = await drawSheetCanvas({portrait: false, forExport: true});
-    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
-    const fname = `${(deckName||"deck").replace(/[\\/:*?"<>|]/g,"_")}.png`;
-    const file = new File([blob], fname, {type:"image/png"});
+    const {blob, fname, failed, file} = await makeSheetFile();
     const mobile = matchMedia("(max-width:900px)").matches;
     if (mobile && navigator.canShare && navigator.canShare({files:[file]})) {
       try { await navigator.share({files:[file], title: deckName}); }
@@ -2097,6 +2120,66 @@ $("#sSave").onclick = async e => {
     toast("画像を作れませんでした。スクリーンショットで保存してください");
   } finally { btn.disabled = false; btn.textContent = "画像を保存"; showSheetBar(); }
 };
+/* ---------- 共有リンク ----------
+   デッキ名とカード（所持カードの短縮形式と同じ書き方）を JSON → 圧縮 → URLに使える文字(base64url) にして「#d=」のあとに付ける。
+   「#」のあとはサーバーに送られないので、カウンターのページの数え方は変わらない */
+const b64u = bytes => { let t = ""; bytes.forEach(b => t += String.fromCharCode(b)); return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const unb64u = str => { let t = str.replace(/-/g,"+").replace(/_/g,"/"); while (t.length % 4) t += "="; return Uint8Array.from(atob(t), ch => ch.charCodeAt(0)); };
+async function makeShareUrl(){
+  let bytes = new TextEncoder().encode(JSON.stringify({v:1, n: deckName || "", c: encodeCardMap(deck)}));
+  let flag = "0";
+  if (canZip){ const z = await zip(bytes, "c"); if (z.length < bytes.length){ bytes = z; flag = "Z"; } }
+  return location.origin + location.pathname + "#d=" + flag + b64u(bytes);
+}
+async function readShareHash(h){
+  const body = h.replace(/^#d=/, ""); const flag = body[0]; let bytes = unb64u(body.slice(1));
+  if (flag === "Z") bytes = await zip(bytes, "d");
+  const o = JSON.parse(new TextDecoder().decode(bytes));
+  const r = decodeOwned("HB:" + (o.c || ""));
+  return {name: String(o.n || "").slice(0, 60), deck: r.no, miss: r.miss};
+}
+// ポストする文：デッキ名・#ホロビート・リンク（Xはリンクを23文字と数える。長すぎるデッキ名だけ切る）
+function shareText(url){
+  let nm = (deckName || "").trim(); if (nm.length > 100) nm = nm.slice(0, 99) + "…";
+  return `${nm ? nm + "\n" : ""}#ホロビート\n${url}`;
+}
+function copyText(t){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } finally { ta.remove(); }
+  return Promise.resolve();
+}
+$("#sLink").onclick = async e => {
+  e.stopPropagation();
+  try { await copyText(await makeShareUrl()); toast("リンクをコピーしました"); }
+  catch { toast("コピーできませんでした"); }
+  showSheetBar();
+};
+$("#sPost").onclick = async e => {
+  e.stopPropagation();
+  const w = window.open("about:blank", "_blank"); // ポップアップ止めを避けるため先に開く
+  const url = "https://x.com/intent/post?text=" + encodeURIComponent(shareText(await makeShareUrl()));
+  if (w) w.location.href = url; else location.href = url;
+  toast("画像は［画像を保存］してから、ポストに添付してください");
+  showSheetBar();
+};
+$("#sShare").onclick = async e => {
+  e.stopPropagation();
+  const btn = $("#sShare"); if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = "作成中…"; clearTimeout(sheetBarTimer);
+  try {
+    const url = await makeShareUrl(), text = shareText(url);
+    const {file} = await makeSheetFile();
+    try {
+      if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], text});
+      else if (navigator.share) await navigator.share({text});
+      else { await copyText(url); toast("リンクをコピーしました"); }
+    } catch (err) { if (err.name !== "AbortError") { await copyText(url); toast("リンクをコピーしました"); } }
+  } catch (err) {
+    toast("共有できませんでした");
+  } finally { btn.disabled = false; btn.textContent = "共有"; showSheetBar(); }
+};
+
 function downloadBlob(blob, name){
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -2148,6 +2231,10 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.12", d:"2026/12/07", items:["スタートデッキ「八十雲 青」の公開済みカード12種を追加（発売前のため仮。公式のカードリストが出たら差し替えます）","デッキの共有リンクを追加（リンクを開くと、そのデッキがデッキ構築で開きます）","画像の画面に［共有］［Xでポスト］［リンクをコピー］を追加","デッキ画像にサイトのURLを追加"],
+    en:["Added the 12 revealed cards from the \"Yazumo Blue\" Starter Deck (provisional until the official card list is out)","Added deck share links (opening one loads the deck in the Deck Builder)","Added [Share], [Post on X] and [Copy link] to the image screen","Added the site URL to deck images"]},
+  {v:"1.11.1", d:"2026/12/04", items:["カードタブに、設定ができたことのお知らせを追加（1回閉じると出ません）"],
+    en:["Added a notice on the Cards tab about the new settings (it won't show again once closed)"]},
   {v:"1.11", d:"2026/12/03", items:["設定タブに「デッキ構築」を追加","「未所持を赤く」の不足を、同じ名前の合計で数えるか、版ごとに数えるかを選べるように","「所持カード」の設定をラジオボタンにそろえて見やすく","所持カードの表示に、見本の絵を追加","細かな調整"],
     en:["Added a \"Deck building\" section to the Settings tab","You can now choose whether \"Mark missing\" counts same-name versions together or each version separately","Collection settings now use radio buttons for clarity","Added a preview picture to the card version display setting","Minor adjustments"]},
   {v:"1.10", d:"2026/12/02", items:["設定タブに「所持カード」を追加","レア違いのカードの表示を選べるように（合計も一緒に表示／右上に所持数、左下に合計／持っていない版はグレーにして、左下に合計）","「4枚未満のカードだけ」の判定に、同じ名前のカードを含めるかどうかを選べるように","細かな調整"],
@@ -2313,21 +2400,54 @@ document.querySelectorAll('input[name="missMode"]').forEach(r => r.onchange = ()
   applyOwnSet();
 });
 applyOwnSet();
+// カードタブのお知らせ：×・「設定を開く」・設定の「所持カード」を開く、のどれかで以後は出さない
+(() => {
+  const K = "horobeat_tip_ownset", tip = $("#cTip");
+  let seen = false; try { seen = localStorage.getItem(K) === "1"; } catch {}
+  const done = () => { tip.hidden = true; try { localStorage.setItem(K, "1"); } catch {} };
+  tip.hidden = seen;
+  $("#cTipX").onclick = done;
+  $("#cTipGo").onclick = () => { done(); setMode("set"); setTimeout(() => { $("#ownSet").open = true; $("#ownSet").scrollIntoView({block:"start"}); }, 0); };
+  $("#ownSet").addEventListener("toggle", () => { if ($("#ownSet").open) done(); });
+})();
 
 /* ---------- 起動 ---------- */
 migrateCurrent();
-detectLocal().then(() => setMode("home"));
+// 共有リンク（#d=…）から開いたら、そのデッキを「保存していない新しいデッキ」としてデッキ構築で開く
+const isShareHash = h => /^#d=[0-9Z]/.test(h || "");
+async function openSharedDeck(hash){
+  try { history.replaceState(history.state, "", location.pathname + location.search); } catch {}
+  try {
+    const sh = await readShareHash(hash);
+    if (!Object.keys(sh.deck).length) throw new Error("empty");
+    if (mode === "build" && dirty) autoSave(); // 編集中のデッキは保存してから開く
+    openDeck(null);
+    deck = sh.deck; deckName = sh.name || T("新しいデッキ"); $("#dname").value = deckName;
+    changed();
+    toast(sh.miss ? `共有されたデッキを開きました（${sh.miss}種のカードは認識できませんでした）` : "共有されたデッキを開きました。残すときは［保存］を押してください");
+  } catch {
+    if (mode !== "build") setMode("home");
+    toast("共有リンクを読み込めませんでした");
+  }
+}
+const shareHash = isShareHash(location.hash) ? location.hash : "";
+if (shareHash) window.HB_FROM_SHARE = true; // カウンター用（リンクから来た回数を分けて数える）
+detectLocal().then(() => shareHash ? openSharedDeck(shareHash) : setMode("home"));
+// サイトを開いたままリンクを貼って開いたとき（ページは読み込み直されない）
+window.addEventListener("hashchange", () => { if (isShareHash(location.hash)) openSharedDeck(location.hash); });
 })();
 </script>
 <!-- アクセス解析（GoatCounter）。自分のアクセスを除くには URL末尾に #toggle-goatcounter を付けて1回開く -->
 <script>
 // アプリ（ホーム画面から開いたとき）は、アクセス数を「…/app」として分けて数える
 // 英語表示のときは、さらに最後に「/en」を付ける（例：…/en、…/app/en）
+// 共有リンクから開いたときは「/share」を付ける（例：…/share、…/app/share）
 (() => {
   const app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   window.goatcounter = { path: p => {
     const parts = [];
     if (app) parts.push("app");
+    if (window.HB_FROM_SHARE) parts.push("share");
     // 言語は i18n.js と同じ決め方（読み込み順に左右されないよう、ここでも判定）
     let lang = window.LANG; if (!lang) { try { lang = localStorage.getItem("horobeat_lang"); } catch {} }
     if (lang !== "ja" && lang !== "en") lang = /^ja\b/i.test(navigator.language || "ja") ? "ja" : "en";
