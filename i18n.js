@@ -161,6 +161,10 @@ window.EFFECT_EN = {
 "●ダブルダメージ（バトルに勝ったなら、相手プレイヤーに1ではなく2ダメージ与える）": "● Double Damage (If this Horobito wins a Battle, it deals 2 damage to the opponent instead of 1.)",
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
+// ---- HB-BP02（発売前・仮） ----
+"●ダブルオーバービート（隣り合うラインにいるホロビト2体を重ね、そのコストの合計だけ減らして、どちらかのラインにオーバービートで出してもよい）": "● Double Overbeat (You may stack this Horobito on 2 Horobito in adjacent Lines, reducing its cost by their total cost, and summon it with Overbeat onto either Line.)",
+"●このホロビトがダブルオーバービートで出たラウンド中、自分の他のファミリーのホロビトはダブルダメージを得る。": "● During the Round this Horobito was summoned with Double Overbeat, your other Family Horobito gain Double Damage.",
+"●トリプルダメージ（バトルに勝ったなら、相手プレイヤーに1ではなく3ダメージを与える）": "● Triple Damage (If this Horobito wins a Battle, it deals 3 damage to the opponent instead of 1.)",
 // ---- HB-SD03（発売前・仮） ----
 "●このホロビトがダウンしたとき、カードを1枚引く。": "● When this Horobito becomes Down, draw 1 card.",
 "●このホロビトが出たとき、自分のホロビトを1体選び、1ダメージを与える。": "● When you summon this Horobito, choose 1 of your Horobito and deal 1 damage to it.",
@@ -193,6 +197,8 @@ const SETS_EN = {
   "スタートデッキ 不死火 緑": "Starter Deck Shinazui Green",
   "HB-SD03 スタートデッキ 八十雲 青（発売前・仮）": "Starter Deck Yazumo Blue (pre-release)",
   "スタートデッキ 八十雲 青（発売前・仮）": "Starter Deck Yazumo Blue (pre-release)",
+  "HB-BP02 拡張パック第二弾 双重合身（発売前・仮）": "Booster Pack Vol.2 Double Overbeat (pre-release)",
+  "拡張パック第二弾 双重合身（発売前・仮）": "Booster Pack Vol.2 Double Overbeat (pre-release)",
   "コロコロコミック付録デッキ2026 赤": "CoroCoro Comic Bonus Deck 2026 Red",
   "コロコロコミック付録デッキ2026 緑": "CoroCoro Comic Bonus Deck 2026 Green",
   "PRカード【HB-BP01 BOX特典】": "Promo: Booster Pack Vol.1 Box Bonus",
@@ -213,7 +219,7 @@ const EN = {
   "ホロビト": "Horobito", "ワザ": "Technique", "赤": "Red", "緑": "Green", "青": "Blue",
   "エントリートリガー": "Entry Trigger", "オーバートリガー": "Over Trigger", "ドロートリガー": "Draw Trigger", "ラストオーバートリガー": "Last Over Trigger",
   "エントリー": "Entry", "オーバー": "Over", "ドロー": "Draw", "ラストオーバー": "Last Over",
-  "ダブルダメージ": "Double Damage", "バリア": "Barrier", "エナ詠み": "Energy Reading", "共鳴": "Resonance",
+  "ダブルダメージ": "Double Damage", "トリプルダメージ": "Triple Damage", "バリア": "Barrier", "エナ詠み": "Energy Reading", "共鳴": "Resonance",
   "あり": "Yes", "なし": "No",
   // デッキ一覧
   "デッキ一覧": "Decks", "QRで送る": "Send via QR", "QRで受け取る": "Receive via QR", "＋ 新規": "＋ New",
