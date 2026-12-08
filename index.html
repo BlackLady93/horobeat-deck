@@ -78,6 +78,20 @@ input[type=number]{width:54px}
 .card .info{position:absolute;bottom:6px;right:6px;width:24px;height:24px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:13px;cursor:pointer;opacity:0;transition:.1s}
 .card:hover .info{opacity:1}
 .card .nm{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* カードタブ：すべて／所持／お気に入り */
+.ctabs{display:none;gap:6px;padding:10px 14px 2px;flex-wrap:wrap}
+body.m-coll .ctabs{display:flex}
+.ctabs button{padding:6px 16px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.ctabs button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+html:not(.cv-own) .own-only{display:none !important}
+.card .fav{position:absolute;bottom:6px;right:6px;width:28px;height:28px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:16px;line-height:28px;padding:0;cursor:pointer;opacity:0;transition:.1s}
+.card:hover .fav,.card .fav.on{opacity:1}
+.card .fav.on{color:#ff6b8a}
+.card .qty.mini{top:4px;right:4px;font-size:10px;padding:0 6px;opacity:.92}
+/* カード詳細の〈〉 */
+.dnav button{position:fixed;top:50%;transform:translateY(-50%);z-index:95;width:44px;height:64px;border:none;border-radius:10px;background:#000b;color:#fff;font-size:26px;cursor:pointer}
+.dnav .dprev{left:max(6px, calc(50% - 430px - 54px))}
+.dnav .dnext{right:max(6px, calc(50% - 430px - 54px))}
 .card .vars{position:absolute;top:6px;left:6px;background:#000b;color:#fff;font-size:10px;border-radius:8px;padding:1px 6px}
 /* ---- right ---- */
 .right{display:flex;flex-direction:column;background:var(--panel);min-width:0}
@@ -201,7 +215,7 @@ body:not(.m-set) #setPane{display:none}
 /* 所持カード：版ごとの表示（持っていない版はグレー、左下に同名の合計） */
 .card{container-type:inline-size}
 .card .tot{position:absolute;left:6px;top:calc(100cqw * 838 / 600 - 32px);background:#0f0d0cee;color:var(--text);border:2px solid var(--accent);font-weight:700;border-radius:12px;padding:0 8px;font-size:13px;line-height:20px}
-html.view-ver body.m-coll .card.none img{opacity:.5;filter:grayscale(1)}
+html.view-ver.cv-own body.m-coll .card.none img{opacity:.5;filter:grayscale(1)}
 .sbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .srow{display:flex;align-items:center;gap:12px}
 .srow select{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:160px}
@@ -318,7 +332,7 @@ body.m-coll .app{grid-template-columns:1fr}
 .tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:4px;color:var(--muted)}
 /* ---- 所持登録 ---- */
 body.m-coll .card .qty{background:var(--ok);color:#0d1a0c}
-body.m-coll .card.none img{opacity:.45}
+html.cv-own body.m-coll .card.none img{opacity:.45}
 body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
 /* ---- 未所持を赤く ---- */
 .vt.miss::after{content:"";position:absolute;inset:0;background:rgba(230,50,50,.42);border-radius:6px;pointer-events:none}
@@ -407,7 +421,8 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
 @media (max-width:900px){ #sheetBar .hint{flex-basis:100%;text-align:center;white-space:normal} #sheetBar .btn{padding:8px 10px;font-size:13px} }
 .card img,.drow img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .card,.drow,.btn,.chip,.qbox button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media (hover:none){.card .info{opacity:1}.card:hover{transform:none}}
+@media (hover:none){.card .info,.card .fav{opacity:1}.card:hover{transform:none}}
+@media (max-width:900px){.dnav button{width:34px;height:54px;font-size:20px;background:#0009;top:36%}}
 .bbar{display:none}
 @media (max-width:900px){
   body.m-build header .tabs{display:none !important}
@@ -501,7 +516,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.12.1</span>
+  <span class="ver">v1.13</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -570,7 +585,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.12.1</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -600,6 +615,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
 </section>
 <div class="app">
   <section class="left">
+    <div class="ctabs" id="ctabs"><button data-cv="all">すべて</button><button data-cv="own">所持</button><button data-cv="fav">♡ お気に入り</button></div>
     <div class="ftoggle">
       <input type="search" id="qm" placeholder="キーワードで検索">
       <button class="btn" id="fbtn">絞り込み</button>
@@ -617,19 +633,20 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
       <div class="grp"><select id="fBoost"><option value="">ブースト：すべて</option><option value="1">あり</option><option value="0">なし</option></select></div>
       <div class="grp"><button class="btn" id="reset">条件クリア</button></div>
     </div>
-    <div class="ctip coll-only" id="cTip" hidden><span class="ctx">レア違いのカードの見え方などを、設定で選べるようになりました</span><button class="btn" id="cTipGo">設定を開く</button><button class="ccl" id="cTipX" title="閉じる" aria-label="閉じる">×</button></div>
+    <div class="ctip coll-only own-only" id="cTip" hidden><span class="ctx">レア違いのカードの見え方などを、設定で選べるようになりました</span><button class="btn" id="cTipGo">設定を開く</button><button class="ccl" id="cTipX" title="閉じる" aria-label="閉じる">×</button></div>
     <div class="resbar">
       <span id="rescount"></span>
       <label class="build-only"><input type="checkbox" id="grpName" checked> 同名カードをまとめる</label>
-      <label class="coll-only"><input type="checkbox" id="lack"> 4枚未満のカードだけ</label>
-      <span class="coll-only" id="ownSum"></span>
-      <button class="btn coll-only" id="bCollIO">書き出し/読込</button>
-      <button class="btn coll-only" id="cQrSend">QRで送る</button>
-      <button class="btn coll-only" id="cProd">商品をまとめて登録</button>
-      <button class="btn coll-only" id="cQrRecv">QRで受け取る</button>
+      <label class="build-only"><input type="checkbox" id="favOnly"> ♡ お気に入りだけ</label>
+      <label class="coll-only own-only"><input type="checkbox" id="lack"> 4枚未満のカードだけ</label>
+      <span class="coll-only own-only" id="ownSum"></span>
+      <button class="btn coll-only own-only" id="bCollIO">書き出し/読込</button>
+      <button class="btn coll-only own-only" id="cQrSend">QRで送る</button>
+      <button class="btn coll-only own-only" id="cProd">商品をまとめて登録</button>
+      <button class="btn coll-only own-only" id="cQrRecv">QRで受け取る</button>
       <span class="sp">並び順
         <select id="sort">
-          <option value="no">カード番号</option>
+          <option value="new">新しい順</option>
           <option value="cost">コスト</option>
           <option value="power">パワー</option>
           <option value="name">名前</option>
@@ -728,6 +745,9 @@ const COLORS = ["赤","緑","青"];
 const COLOR_HEX = {赤:"var(--red)",緑:"var(--green)",青:"var(--blue)"};
 const RARS = ["C","UC","R","SR","DR","SEC"];
 const ORDER = Object.fromEntries(CARDS.map((c,i)=>[c.id,i]));
+// 新しい順：公式のカード検索と同じく、新しく載った収録先が上（cards.js の HB_SET_ORDER）。同じ収録先の中はカード番号順
+const SET_RANK = Object.fromEntries((window.HB_SET_ORDER || []).map((k,i)=>[k,i]));
+const NEWORD = Object.fromEntries([...CARDS].sort((a,b)=>((SET_RANK[a.set] ?? 99) - (SET_RANK[b.set] ?? 99)) || ORDER[a.id]-ORDER[b.id]).map((c,i)=>[c.id,i]));
 const LS_KEY = "horobeat_decks_v1", LS_CUR = "horobeat_current_v1", LS_OWN = "horobeat_owned_v1", LS_REC = "horobeat_records_v1";
 const $ = s => document.querySelector(s);
 
@@ -753,6 +773,16 @@ let mode = "home";           // home / build / coll
 let owned = {};              // id -> 所持枚数
 try { owned = Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(LS_OWN)) || {}).filter(([k,v])=>BY_ID[k] && v>0)); } catch {}
 const ownedName = name => CARDS.reduce((s,c) => s + (c.name===name ? (owned[c.id]||0) : 0), 0);
+// お気に入り（版ごと）
+const LS_FAV = "horobeat_fav_v1";
+let fav = {}; try { fav = JSON.parse(localStorage.getItem(LS_FAV)) || {}; } catch {}
+function saveFav(){ try { localStorage.setItem(LS_FAV, JSON.stringify(fav)); } catch { toast("保存できませんでした"); } }
+function toggleFav(id){ if (fav[id]) delete fav[id]; else fav[id] = 1; saveFav(); }
+// カードタブの表示：all＝すべて（眺める・タップで詳細）／own＝所持（今までの所持カード登録）／fav＝お気に入り
+let collView = "all";
+document.documentElement.classList.add("cv-all");
+// カード詳細の〈〉で回る一覧
+let navList = [], curDetail = null;
 function saveOwned(){ try { localStorage.setItem(LS_OWN, JSON.stringify(owned)); } catch { toast("保存できませんでした"); } }
 function ownAdd(id){ owned[id] = Math.min(99, (owned[id]||0) + 1); ownChanged(); }
 function ownRem(id){ if (!owned[id]) return; if (--owned[id] <= 0) delete owned[id]; ownChanged(); }
@@ -816,7 +846,7 @@ function setMode(m){
   $("#tSet").classList.toggle("on", m==="set");
   document.querySelectorAll(".bnav [data-go]").forEach(b => b.classList.toggle("on", b.dataset.go===m));
   $(".right").classList.remove("open"); $("#mdeck").textContent = "デッキを見る";
-  $("#mhint").innerHTML = m==="coll" ? "タップ：所持+1<br>長押し：所持−1" : "タップ：追加<br>長押し：1枚削除";
+  $("#mhint").innerHTML = m==="coll" ? (collView==="own" ? "タップ：所持+1<br>長押し：所持−1" : "タップ：詳細<br>♡：お気に入り") : "タップ：追加<br>長押し：1枚削除";
   closeModal();
   if (m==="home") renderHome();
   else if (m==="event") renderEvent();
@@ -949,13 +979,22 @@ $("#mdeck").onclick = () => {
   $("#mdeck").textContent = open ? "カード一覧へ" : "デッキを見る";
 }; bind("#cmax","cmax");
 bind("#fKw","kw","change"); bind("#fTrig","trig","change"); bind("#fBoost","boost","change");
-$("#grpName").onchange = renderGrid; $("#sort").onchange = renderGrid; $("#lack").onchange = renderGrid;
+$("#grpName").onchange = renderGrid; $("#favOnly").onchange = renderGrid; $("#sort").onchange = renderGrid; $("#lack").onchange = renderGrid;
+function setCollView(v){
+  collView = v;
+  document.documentElement.classList.remove("cv-all","cv-own","cv-fav"); document.documentElement.classList.add("cv-" + v);
+  document.querySelectorAll("#ctabs button").forEach(b => b.classList.toggle("on", b.dataset.cv === v));
+  if (mode === "coll") { $("#mhint").innerHTML = v === "own" ? "タップ：所持+1<br>長押し：所持−1" : "タップ：詳細<br>♡：お気に入り"; renderGrid(); window.scrollTo(0,0); }
+}
+document.querySelectorAll("#ctabs button").forEach(b => b.onclick = () => setCollView(b.dataset.cv));
+document.querySelectorAll("#ctabs button").forEach(b => b.classList.toggle("on", b.dataset.cv === collView));
 $("#reset").onclick = () => {
   Object.assign(filt,{q:"",cmin:"",cmax:"",kw:"",trig:"",boost:""});
   $("#fSet")._reset(); $("#fTribe")._reset();
   ["colors","types","rars"].forEach(k=>filt[k].clear());
   document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on"));
   ["#q","#qm","#cmin","#cmax"].forEach(s=>{ if ($(s)) $(s).value=""; }); ["#fKw","#fTrig","#fBoost"].forEach(s=>$(s).value="");
+  $("#favOnly").checked = false;
   renderGrid();
 };
 
@@ -982,7 +1021,9 @@ function renderGrid(){
   const variantsOf = {};
   CARDS.forEach(c => (variantsOf[c.name] ||= []).push(c));
   // 4枚未満：設定で「同じ名前を含める」なら名前の合計、外すと版ごとの枚数で判断
-  if (mode==="coll" && $("#lack").checked) list = list.filter(c => (LACK_NAME ? ownedName(c.name) : (owned[c.id]||0)) < MAX_SAME);
+  if (mode==="coll" && collView==="fav") list = list.filter(c => fav[c.id]);
+  if (mode==="coll" && collView==="own" && $("#lack").checked) list = list.filter(c => (LACK_NAME ? ownedName(c.name) : (owned[c.id]||0)) < MAX_SAME);
+  if (mode==="build" && $("#favOnly").checked) list = list.filter(c => fav[c.id]);
   if (mode==="build" && $("#grpName").checked){
     // まとめたときの代表：レアリティが低い版 → 同じならブースター(hb)・スタートデッキ(hd)・PRの順
     const rk = c => RARS.indexOf(c.rarity) * 10 + (/^hb/.test(c.id) ? 0 : /^hd/.test(c.id) ? 1 : 2);
@@ -992,7 +1033,7 @@ function renderGrid(){
   }
   const s = $("#sort").value;
   const cmp = {
-    no:(a,b)=>ORDER[a.id]-ORDER[b.id],
+    new:(a,b)=>NEWORD[a.id]-NEWORD[b.id],
     cost:(a,b)=>a.cost-b.cost||a.type.localeCompare(b.type)||ORDER[a.id]-ORDER[b.id],
     power:(a,b)=>b.power-a.power||a.cost-b.cost,
     name:(a,b)=>a.name.localeCompare(b.name,"ja")
@@ -1002,23 +1043,31 @@ function renderGrid(){
   if (mode==="coll") renderOwnSum();
   const g = $("#grid"); g.innerHTML = "";
   const grp = mode==="build" && $("#grpName").checked;
+  const browse = mode==="coll" && collView!=="own"; // すべて・お気に入り：タップで詳細、右下は♡
+  if (mode==="build" && $("#favOnly").checked && !list.length) g.innerHTML = `<p class="empty">♡をつけたカードがありません（カードタブや詳細の♡でつけられます）</p>`;
+  if (browse && collView==="fav" && !list.length) g.innerHTML = `<p class="empty">カードの♡を押すと、ここにお気に入りが並びます</p>`;
   list.forEach(c => {
     const d = document.createElement("div"); d.className="card"; d.dataset.id=c.id; d.dataset.name=c.name;
     const nv = variantsOf[c.name].length;
     d.innerHTML = `<img loading="lazy" alt="${c.name}" src="${imgSrc(c)}">
       ${grp && nv>1 ? `<span class="vars">${nv}種</span>`:""}
-      <span class="qty" hidden></span><span class="tot" hidden></span><button class="info" title="詳細">ⓘ</button>
+      <span class="qty" hidden></span><span class="tot" hidden></span>${browse ? `<button class="fav${fav[c.id]?" on":""}" title="お気に入り">${fav[c.id]?"♥":"♡"}</button>` : `<button class="info" title="詳細">ⓘ</button>`}
       <div class="nm">${c.cost} / <span class="notr">${c.name}</span></div>${RJ(c,"div")}`;
     d.onclick = e => {
       if (suppressClick) { suppressClick = false; return; }
-      if (e.target.classList.contains("info")) return showDetail(c.id);
+      if (e.target.classList.contains("fav")) {
+        toggleFav(c.id);
+        if (collView === "fav") renderGrid(); else { e.target.classList.toggle("on", !!fav[c.id]); e.target.textContent = fav[c.id] ? "♥" : "♡"; }
+        return;
+      }
+      if (e.target.classList.contains("info") || browse) { navList = shown.map(x => x.id); return showDetail(c.id); }
       mode==="coll" ? ownAdd(c.id) : add(c.id);
     };
     const rem = () => mode==="coll" ? ownRem(c.id) : remove(c.id);
-    d.oncontextmenu = e => { e.preventDefault(); if (!longFired) rem(); longFired = false; };
+    d.oncontextmenu = e => { e.preventDefault(); if (browse) return; if (!longFired) rem(); longFired = false; };
     // 長押しで削除（スマホ）
     d.addEventListener("touchstart", e => {
-      if (e.target.classList.contains("info")) return;
+      if (browse || e.target.classList.contains("info")) return;
       longFired = false;
       pressTimer = setTimeout(() => { longFired = true; suppressClick = true; rem(); navigator.vibrate && navigator.vibrate(20); }, 450);
     }, {passive:true});
@@ -1035,8 +1084,18 @@ function renderOwnSum(){
   $("#mcount").textContent = `${comp}/${names.length}`; $("#mcount").className = "count";
 }
 function renderGridBadges(){
+  if (mode==="coll" && collView!=="own"){
+    // すべて・お気に入り：暗くしない。持っているカードだけ右上に小さく所持数
+    document.querySelectorAll(".card").forEach(el => {
+      const n = owned[el.dataset.id]||0, q = el.querySelector(".qty");
+      el.classList.remove("none","lack","max","full"); el.querySelector(".tot").hidden = true;
+      q.classList.add("mini"); q.hidden = !n; q.textContent = "所持" + n;
+    });
+    return;
+  }
   if (mode==="coll"){
     document.querySelectorAll(".card").forEach(el => {
+      el.querySelector(".qty").classList.remove("mini");
       const n = owned[el.dataset.id]||0, nn = ownedName(el.dataset.name);
       const q = el.querySelector(".qty"), tt = el.querySelector(".tot");
       q.hidden = !n; q.textContent = "所持" + n;
@@ -1094,7 +1153,7 @@ function renderDeck(){
           <img src="${imgSrc(c)}" alt="">
           <div class="dn"><div class="notr">${c.name}</div>${RJ(c,"div")}<small>${c.rarity} ・ ${c.power} ・ ${T(c.trigger.replace("トリガー",""))}</small></div>
           <div class="qbox"><button data-a="-">−</button><span>${n}</span><button data-a="+">＋</button></div>`;
-        r.querySelector("img").onclick = () => showDetail(c.id);
+        r.querySelector("img").onclick = () => { navList = deckEntries().map(e => e.c.id); showDetail(c.id); };
         r.querySelector('[data-a="-"]').onclick = () => remove(c.id);
         r.querySelector('[data-a="+"]').onclick = () => add(c.id);
         dk.appendChild(r);
@@ -1162,14 +1221,52 @@ function showDetail(id, view = false){
       <div style="margin-top:12px;display:flex;gap:8px">
         <button class="btn pri" id="dAdd">${mode==="coll"?"所持 +1":"このイラストで追加"}</button>
         <button class="btn" id="dRem">${mode==="coll"?"所持 −1":"1枚減らす"}</button>
+        <button class="btn${fav[id]?" on":""}" id="dFav">${fav[id]?"♥ お気に入り":"♡ お気に入り"}</button>
       </div>
     </div></div>`);
   if ($("#dGloss")) $("#dGloss").onclick = () => { $("#sClose").click(); setMode("set"); setTimeout(() => { $("#glossary").open = true; $("#glossary").scrollIntoView(); }, 0); };
   $("#dAdd").onclick = () => { mode==="coll" ? ownAdd(id) : add(id); showDetail(id); };
   $("#dRem").onclick = () => { mode==="coll" ? ownRem(id) : remove(id); showDetail(id); };
   document.querySelectorAll(".vrow img").forEach(im => im.onclick = () => showDetail(im.dataset.id, view));
-  if (view) $("#dAdd").parentElement.remove();
+  $("#dFav").onclick = () => { toggleFav(id); if (mode === "coll") renderGrid(); showDetail(id, view); };
+  if (view) { $("#dAdd").remove(); $("#dRem").remove(); }
+  // 〈〉：開いた一覧の前・次へ（最後の次は最初に戻る）
+  curDetail = {id, view};
+  if (navIndex(id) >= 0 && navList.length > 1) {
+    const nv = document.createElement("div"); nv.className = "dnav";
+    nv.innerHTML = `<button class="dprev" aria-label="前のカード">〈</button><button class="dnext" aria-label="次のカード">〉</button>`;
+    $("#mbody").appendChild(nv);
+    nv.querySelector(".dprev").onclick = e => { e.stopPropagation(); navGo(-1); };
+    nv.querySelector(".dnext").onclick = e => { e.stopPropagation(); navGo(1); };
+  }
 }
+function navIndex(id){
+  let i = navList.indexOf(id);
+  if (i < 0 && BY_ID[id]) i = navList.findIndex(x => BY_ID[x] && BY_ID[x].name === BY_ID[id].name); // 別の版を見ているとき
+  return i;
+}
+function navGo(dir){
+  if (!curDetail || !$("#mbody .dnav")) return;
+  const i = navIndex(curDetail.id); if (i < 0) return;
+  const j = (i + dir + navList.length) % navList.length;
+  showDetail(navList[j], curDetail.view);
+  document.querySelector(".mbox").scrollTop = 0;
+}
+// PC：← → キー、スマホ：左右にスワイプ
+document.addEventListener("keydown", e => {
+  if (!$("#modal").classList.contains("open") || !$("#mbody .dnav")) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""))) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); navGo(-1); } else if (e.key === "ArrowRight") { e.preventDefault(); navGo(1); }
+});
+(() => {
+  let sx = 0, sy = 0, on = false;
+  $("#mbody").addEventListener("touchstart", e => { on = !!$("#mbody .dnav") && e.touches.length === 1; if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, {passive:true});
+  $("#mbody").addEventListener("touchend", e => {
+    if (!on) return; on = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 50) navGo(dx < 0 ? 1 : -1);
+  }, {passive:true});
+})();
 
 /* ---------- 保存・読込 ---------- */
 const loadAll = () => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch { return {}; } };
@@ -1356,7 +1453,8 @@ function prodConfirm(p, hasDr){
 }
 
 $("#bCollIO").onclick = () => {
-  const txt = encodeOwned();
+  // お気に入りがあれば先頭に「FAV:…」の行を付ける（古い版で読み込んでも無視される位置）
+  const txt = (Object.keys(fav).length ? "FAV:" + encodeCardMap(fav) + "\n" : "") + encodeOwned();
   openModal(`<h2 style="margin-top:0">所持カード 書き出し / 読込</h2>
     <p style="color:var(--muted);font-size:12px">PCとスマホで所持データを移すときに使います（${txt.length}文字）。「この内容で上書き」で今の所持データが置き換わります。</p>
     <textarea id="ta" style="height:160px;word-break:break-all">${esc(txt)}</textarea>
@@ -1367,9 +1465,11 @@ $("#bCollIO").onclick = () => {
   $("#tCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#ta").value); toast("コピーしました"); } catch { $("#ta").select(); toast("選択しました。コピーしてください"); } };
   $("#tImport").onclick = () => {
     if (!confirmInline()) return;
-    const v = $("#ta").value;
+    const raw = $("#ta").value, fm = raw.match(/FAV:(\S*)/), v = raw.replace(/FAV:\S*/, "");
     const {no, miss} = v.includes("HB:") ? decodeOwned(v) : decodeOldLines(v);
-    owned = no; saveOwned(); closeModal(); renderGrid();
+    owned = no; saveOwned();
+    if (fm) { fav = Object.fromEntries(Object.keys(decodeOwned("HB:" + fm[1]).no).map(k => [k, 1])); saveFav(); }
+    closeModal(); renderGrid();
     toast(miss ? `読み込みました（${miss}件は認識できませんでした）` : "読み込みました");
   };
 };
@@ -1490,6 +1590,7 @@ function buildPayload({deckKeys = [], withRecs = false, withOwned = false}){
     deckKeys.forEach(k => { const l = recs[k]; if (l && l.length) o.r[k] = l.map(r => [r.id, Date.parse(r.at)||0, r.res, r.turn||"", (r.opp||[]).join(""), r.oppName||"", r.memo||""]); });
   }
   if (withOwned) o.o = encodeCardMap(owned);
+  if (withOwned && Object.keys(fav).length) o.f = encodeCardMap(fav);
   return o;
 }
 
@@ -1616,6 +1717,7 @@ async function handleReceived(text){
   const decks = (o.d||[]).map(d => ({...d, deck: decodeCardMap(d.c), exists: !!all[d.k]}));
   const recCount = o.r ? Object.values(o.r).reduce((a,l)=>a+l.length,0) : 0;
   const ownedIn = o.o != null ? decodeCardMap(o.o) : null;
+  const favIn = o.f != null ? decodeCardMap(o.f) : null;
   // 今の内容と受け取った内容をくらべて、カードごとの増減を出す
   const sumMap = m => Object.values(m||{}).reduce((a,b)=>a+b,0);
   const diffOf = (from, to) => {
@@ -1638,6 +1740,7 @@ async function handleReceived(text){
         return `<div class="it"><div class="r"><span class="tag ${d.exists?"up":"add"}">${d.exists?"上書き":"追加"}</span><span class="notr">${esc(d.n)}</span><small>${d.exists?`${sumMap(cur)}枚 → ${n}枚`:`${n}枚`}</small></div>
           ${diffHtml(diffOf(cur, d.deck), d.exists)}${rc?`<div class="sum"><span class="pl">対戦記録 ＋${rc}件</span></div>`:""}</div>`; }).join("")}
       ${ownedIn ? `<div class="it"><div class="r"><span class="tag up">上書き</span><span>所持カード</span><small>${sumMap(owned)}枚 → ${sumMap(ownedIn)}枚</small></div>${diffHtml(diffOf(owned, ownedIn))}</div>` : ""}
+      ${favIn ? `<div class="it"><div class="r"><span class="tag up">上書き</span><span>お気に入り</span><small>${Object.keys(fav).length}枚 → ${Object.keys(favIn).length}枚</small></div></div>` : ""}
     </div>
     <p class="lead">${decks.length ? "同じデッキは受け取った内容で上書きし、ないデッキは追加します。" : ""}${recCount ? "対戦記録は今ある記録に足し合わせます（同じ記録は1件にまとめます）。" : ""}${ownedIn ? "所持カードは受け取った内容に置き換わります。" : ""}</p>
     <div class="qact"><button class="btn pri" id="qImp">取り込む</button><button class="btn" id="qCancel">やめる</button></div></div>`);
@@ -1655,6 +1758,7 @@ async function handleReceived(text){
       saveRecs(recs2);
     }
     if (ownedIn){ owned = ownedIn; saveOwned(); }
+    if (favIn){ fav = Object.fromEntries(Object.keys(favIn).map(k => [k, 1])); saveFav(); }
     closeModal();
     if (decks.some(d => d.k === editingKey) && mode === "build") openDeck(editingKey);
     else if (mode === "home") renderHome(); else if (mode === "coll") renderGrid();
@@ -1900,7 +2004,7 @@ async function renderSheet(){
     const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) * cv.width / r.width / cv._S, py = (e.clientY - r.top) * cv.height / r.height / cv._S;
     return cv._hits.find(h => px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
   };
-  cv.onclick = e => { const h = hitAt(e); if (h) { e.stopPropagation(); showDetail(h.id, true); } };
+  cv.onclick = e => { const h = hitAt(e); if (h) { e.stopPropagation(); navList = [...new Set(cv._hits.map(x => x.id))]; showDetail(h.id, true); } };
   cv.onmousemove = e => { cv.style.cursor = hitAt(e) ? "pointer" : ""; };
   fitSheet();
 }
@@ -2231,6 +2335,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13", d:"2026/12/08", items:["カードタブを［すべて］［所持］［♡ お気に入り］に分けました（［すべて］は全カードを明るく表示し、タップで詳細が開きます）","お気に入りを追加（版ごと。所持カードの書き出し/読込・QRにも入ります）","デッキ作成の一覧に「♡ お気に入りだけ」を追加（同名カードをまとめると、♡をつけた版が代表になります）","カード詳細に〈〉を追加（一覧の前後のカードへ。スマホは左右スワイプ、PCは←→キーでも移れます）","並び順の「カード番号」を「新しい順」に変更（公式のカード検索と同じ並び）"],
+    en:["The Cards tab is now split into [All], [Owned] and [♡ Favorites] ([All] shows every card in full color; tap to open details)","Added favorites (per version; included in collection Export/Import and QR)","Added \"♡ Favorites only\" to the Deck Builder list (with grouping on, your favorite version is shown)","Added 〈 〉 to card details to move to the previous/next card (swipe on phones, ← → keys on PC)","\"Card number\" sort is now \"Newest\" (same order as the official card search)"]},
   {v:"1.12.1", d:"2026/12/07", items:["拡張パック第二弾「双重合身」の公開済みカード1種を追加（発売前のため仮。公式のカードリストが出たら差し替えます）"],
     en:["Added 1 revealed card from Booster Pack Vol.2 \"Double Overbeat\" (provisional until the official card list is out)"]},
   {v:"1.12", d:"2026/12/07", items:["スタートデッキ「八十雲 青」の公開済みカード12種を追加（発売前のため仮。公式のカードリストが出たら差し替えます）","デッキの共有リンクを追加（リンクを開くと、そのデッキがデッキ構築で開きます）","画像の画面に［共有］［Xでポスト］［リンクをコピー］を追加","デッキ画像にサイトのURLを追加"],

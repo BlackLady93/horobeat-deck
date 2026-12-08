@@ -258,6 +258,8 @@ Object.assign(window.HB_KANA, {"hb02-033-sr-01": "バリバリダブル レオ�
 Object.assign(window.HB_ROMAJI, {"hb02-033-sr-01": "Baribari Double Leojin", "hd03-002-c-01": "Haikanko Ageru to Kurage-bi", "hd03-003-c-01": "Yasoja", "hd03-007-c-01": "Yamikumotai Mukade", "hd03-008-c-01": "Norowaba Jigoku made", "hd03-009-c-01": "Washi ga Tai o Tsuru", "hd03-010-uc-01": "Ninja Tsuchinoko-chan", "hd03-011-uc-01": "Tomouchi Yaso", "hd03-012-uc-01": "Bishobeat Kuraageru", "hd03-013-uc-01": "Shishi Jinchu no Kumo", "hd03-014-r-01": "On Stage! Gasha and Hozuki", "hd03-016-r-01": "Skateboard Trick 360", "hd03-017-sr-01": "Spiderbeat Yazumo"});
 // 絵をサイト内（img/）から読むカード（公式カードリストに載るまでの仮）
 window.HB_LOCAL_IMG = ["hd03/", "hb02/"];
+// 並び順「新しい順」：公式のカード検索と同じく、新しく載った収録先が上。収録先を足したら、公式で載った位置に1つ足す
+window.HB_SET_ORDER = ["bp02", "sd03", "cm1", "hm1", "mj", "bp01", "sd01", "sd02", "box", "cr", "cg", "pr"];
 
 window.HB_CARDS = window.HB_CARDS_RAW.map(r => ({
   id: r[0].split("/").pop().replace(".webp", ""),
