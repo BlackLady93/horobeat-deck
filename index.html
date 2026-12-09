@@ -289,7 +289,7 @@ body.m-coll .app{grid-template-columns:1fr}
 .htile .mt{color:var(--muted);font-size:12px;display:flex;gap:8px;align-items:center;white-space:nowrap;flex-wrap:wrap}
 .htile .mt .ok{color:var(--ok)} .htile .mt .ng{color:var(--danger)}
 .htile .ac{display:flex;gap:6px;padding:0 12px 10px}
-.htile .ac .btn{padding:3px 10px;font-size:12px}
+.htile .ac .btn{padding:3px 6px;font-size:12px;flex:1 1 auto;white-space:nowrap}
 .hempty{display:flex;justify-content:center;padding:80px 0}
 .hempty .btn{font-size:18px;padding:12px 32px}
 .wl{font-weight:700;color:var(--text)} .wl b{color:var(--accent)}
@@ -462,6 +462,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
   .ev .region .rn{flex-basis:76px}
   .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .htile .ac{flex-wrap:wrap}
+  .htile .ac .btn{flex:1 1 40%}
   .rform{grid-template-columns:1fr}
   .rform label.k{margin-bottom:-6px}
   .htile .th{height:80px}
@@ -516,7 +517,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.13</span>
+  <span class="ver">v1.13.1</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -585,7 +586,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.1</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -915,7 +916,7 @@ function renderHome(){
       <div class="bd"><div class="nm notr">${esc(d.name)}</div>
         <div class="mt">${cols}<span class="${n===DECK_SIZE?"ok":"ng"}">${n}/${DECK_SIZE}枚</span><span>${new Date(d.updated).toLocaleDateString("ja-JP")}</span></div>
         ${(() => { const st = recStats(loadRecs()[k]||[]); return st.n ? `<div class="mt"><span class="wl">${st.w}勝${st.l}敗${st.d?st.d+"分":""}</span><span>勝率 <b style="color:var(--accent)">${st.rate}</b></span></div>` : ""; })()}</div>
-      <div class="ac"><button class="btn${n===DECK_SIZE?"":" off"}" data-rec="${k}" data-ok="${n===DECK_SIZE?1:""}" data-rn="${recN}">対戦記録</button><button class="btn" data-dup="${k}">複製</button><button class="btn dng" data-del="${k}">削除</button></div>
+      <div class="ac"><button class="btn${n===DECK_SIZE?"":" off"}" data-rec="${k}" data-ok="${n===DECK_SIZE?1:""}" data-rn="${recN}">対戦記録</button><button class="btn" data-dup="${k}">複製</button><button class="btn" data-img="${k}">画像</button><button class="btn dng" data-del="${k}">削除</button></div>
     </div>`;}).join("")}</div>`;
   el.querySelectorAll("[data-open]").forEach(t => t.onclick = e => { if (e.target.closest("button")) return; openDeck(t.dataset.open); });
   el.querySelectorAll("[data-dup]").forEach(b => b.onclick = () => { const d=all[b.dataset.dup]; all["d"+Date.now()]={...d,name:d.name+" のコピー",updated:new Date().toISOString()}; saveAll(all); renderHome(); });
@@ -924,6 +925,14 @@ function renderHome(){
     delete all[b.dataset.del]; saveAll(all);
     const r = loadRecs(); delete r[b.dataset.del]; saveRecs(r);
     renderHome(); toast("削除しました");
+  });
+  // 画像：デッキ構築を開かずに、そのデッキの画像の画面（保存・共有）を開く
+  el.querySelectorAll("[data-img]").forEach(b => b.onclick = () => {
+    const d = all[b.dataset.img]; if (!d) return;
+    const dk = Object.fromEntries(Object.entries(d.deck || {}).filter(([k]) => BY_ID[k]));
+    if (!Object.keys(dk).length) return toast("カードが入っていません");
+    deck = dk; deckName = d.name; editingKey = b.dataset.img; dirty = false; sheetMiss = false;
+    $("#bSheet").click();
   });
   // 50枚でないデッキは対戦記録をつけられない（前の記録があれば見るだけできる）
   el.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => {
@@ -2335,6 +2344,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13.1", d:"2026/12/09", items:["デッキ一覧に［画像］を追加（デッキ構築を開かずに、画像の保存・共有ができます）"],
+    en:["Added [Image] to the deck list (save or share a deck image without opening the Deck Builder)"]},
   {v:"1.13", d:"2026/12/08", items:["カードタブを［すべて］［所持］［♡ お気に入り］に分けました（［すべて］は全カードを明るく表示し、タップで詳細が開きます）","お気に入りを追加（版ごと。所持カードの書き出し/読込・QRにも入ります）","デッキ作成の一覧に「♡ お気に入りだけ」を追加（同名カードをまとめると、♡をつけた版が代表になります）","カード詳細に〈〉を追加（一覧の前後のカードへ。スマホは左右スワイプ、PCは←→キーでも移れます）","並び順の「カード番号」を「新しい順」に変更（公式のカード検索と同じ並び）"],
     en:["The Cards tab is now split into [All], [Owned] and [♡ Favorites] ([All] shows every card in full color; tap to open details)","Added favorites (per version; included in collection Export/Import and QR)","Added \"♡ Favorites only\" to the Deck Builder list (with grouping on, your favorite version is shown)","Added 〈 〉 to card details to move to the previous/next card (swipe on phones, ← → keys on PC)","\"Card number\" sort is now \"Newest\" (same order as the official card search)"]},
   {v:"1.12.1", d:"2026/12/07", items:["拡張パック第二弾「双重合身」の公開済みカード1種を追加（発売前のため仮。公式のカードリストが出たら差し替えます）"],

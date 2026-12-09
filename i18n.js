@@ -299,7 +299,7 @@ const EN = {
   "まとめる": "Group", "全部並べる": "Show all", "未所持を赤く": "Mark missing", "未所持を赤く：ON": "Mark missing: ON", "画像を保存": "Save image", "閉じる": "Close",
   // 共有リンク
   // v1.13：カードタブの切り替え・お気に入り・並び順
-  "すべて": "All", "♡ お気に入り": "♡ Favorites", "♥ お気に入り": "♥ Favorite", "お気に入り": "Favorites", "新しい順": "Newest", "♡ お気に入りだけ": "♡ Favorites only", "♡をつけたカードがありません（カードタブや詳細の♡でつけられます）": "No favorites yet (tap ♡ on the Cards tab or in card details)",
+  "すべて": "All", "♡ お気に入り": "♡ Favorites", "♥ お気に入り": "♥ Favorite", "お気に入り": "Favorites", "新しい順": "Newest", "カードが入っていません": "This deck has no cards", "画像": "Image", "♡ お気に入りだけ": "♡ Favorites only", "♡をつけたカードがありません（カードタブや詳細の♡でつけられます）": "No favorites yet (tap ♡ on the Cards tab or in card details)",
   "タップ：詳細": "Tap: details", "♡：お気に入り": "♡: favorite", "カードの♡を押すと、ここにお気に入りが並びます": "Tap ♡ on a card to add it to your favorites",
   "共有": "Share", "Xでポスト": "Post on X", "リンクをコピー": "Copy link", "リンク": "Link", "リンクをコピーしました": "Link copied", "コピーできませんでした": "Couldn't copy",
   "画像は［画像を保存］してから、ポストに添付してください": "To add the image, use [Save image] and attach it to your post", "共有できませんでした": "Couldn't share",
