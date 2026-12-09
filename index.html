@@ -37,7 +37,10 @@ header h1 .logo{width:30px;height:30px;border-radius:7px;flex:none}
 header .note{color:var(--muted);font-size:12px;margin-left:auto}
 header .ver{color:var(--muted);font-size:12px;margin-left:12px;white-space:nowrap}
 body:not(.m-build) header .ver{margin-left:auto}
-.app{display:grid;grid-template-columns:1fr 420px;height:calc(100% - 49px)}
+.app{display:grid;grid-template-columns:1fr 420px;grid-template-rows:minmax(0,1fr);height:calc(100% - 49px)}
+/* PC：左（カード一覧）と右（デッキ）を別々にスクロール */
+.left,.right{min-height:0}
+#deck{flex:1;min-height:0}
 /* ---- left ---- */
 .left{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}
 .filters{padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
@@ -517,7 +520,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.13.1</span>
+  <span class="ver">v1.13.2</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -586,7 +589,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.1</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.2</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -2344,6 +2347,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13.2", d:"2026/12/09", items:["PCで、カード一覧とデッキの中身を別々にスクロールできるように（絞り込みとデッキの枚数・コスト分布はいつも上に表示）","拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],
+    en:["On PC, the card list and the deck now scroll separately (filters and the deck summary stay at the top)","Added 3 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.1", d:"2026/12/09", items:["デッキ一覧に［画像］を追加（デッキ構築を開かずに、画像の保存・共有ができます）"],
     en:["Added [Image] to the deck list (save or share a deck image without opening the Deck Builder)"]},
   {v:"1.13", d:"2026/12/08", items:["カードタブを［すべて］［所持］［♡ お気に入り］に分けました（［すべて］は全カードを明るく表示し、タップで詳細が開きます）","お気に入りを追加（版ごと。所持カードの書き出し/読込・QRにも入ります）","デッキ作成の一覧に「♡ お気に入りだけ」を追加（同名カードをまとめると、♡をつけた版が代表になります）","カード詳細に〈〉を追加（一覧の前後のカードへ。スマホは左右スワイプ、PCは←→キーでも移れます）","並び順の「カード番号」を「新しい順」に変更（公式のカード検索と同じ並び）"],

@@ -162,6 +162,10 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトが出たとき、自分のエナを1枚選ぶ。それがコスト2以下の赤のホロビトなら、新しいラインに出す。そうでないなら墓地に置く。": "● When you summon this Horobito, choose 1 of your Energy. If it's a Red Horobito with cost 2 or less, summon it onto a new Line. Otherwise, put it into your Trash.",
+"（ホロビトを出すときに空いているラインがないなら、かわりに何もしない）": "(If there's no empty Line when you would summon the Horobito, do nothing instead.)",
+"●このホロビトが出たとき、第2～5ラインにいるなら、手札からコスト2以下のホロビトを1体選び、新しいラインに出してもよい。": "● When you summon this Horobito, if it's on Line 2–5, you may choose 1 Horobito with cost 2 or less from your hand and summon it onto a new Line.",
+"●自分が召喚フェイズを終えたとき、自分のファミリーのホロビトが3体以上ラインに出ているなら、自分の赤のエナを2枚選び、未使用にする。": "● When you end your Summon Phase, if you have 3 or more Family Horobito on your Lines, choose 2 of your Red Energy and make them unused.",
 "●ダブルオーバービート（隣り合うラインにいるホロビト2体を重ね、そのコストの合計だけ減らして、どちらかのラインにオーバービートで出してもよい）": "● Double Overbeat (You may stack this Horobito on 2 Horobito in adjacent Lines, reducing its cost by their total cost, and summon it with Overbeat onto either Line.)",
 "●このホロビトがダブルオーバービートで出たラウンド中、自分の他のファミリーのホロビトはダブルダメージを得る。": "● During the Round this Horobito was summoned with Double Overbeat, your other Family Horobito gain Double Damage.",
 "●トリプルダメージ（バトルに勝ったなら、相手プレイヤーに1ではなく3ダメージを与える）": "● Triple Damage (If this Horobito wins a Battle, it deals 3 damage to the opponent instead of 1.)",
