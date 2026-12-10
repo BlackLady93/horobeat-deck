@@ -162,6 +162,8 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"・自分の第1ラインにいる他のホロビトがバトルに勝ったなら、そのホロビトが相手プレイヤーに与えるダメージを+1する。": "- If another Horobito on your Line 1 wins a Battle, the damage it deals to the opponent is increased by 1.",
+"●このホロビトがバトルに勝ったとき、カードを1枚引き、相手は手札を1枚選んで捨てる。": "● When this Horobito wins a Battle, draw 1 card, and your opponent chooses 1 card from their hand and discards it.",
 "●このホロビトが出たとき、自分のエナを1枚選ぶ。それがコスト2以下の赤のホロビトなら、新しいラインに出す。そうでないなら墓地に置く。": "● When you summon this Horobito, choose 1 of your Energy. If it's a Red Horobito with cost 2 or less, summon it onto a new Line. Otherwise, put it into your Trash.",
 "（ホロビトを出すときに空いているラインがないなら、かわりに何もしない）": "(If there's no empty Line when you would summon the Horobito, do nothing instead.)",
 "●このホロビトが出たとき、第2～5ラインにいるなら、手札からコスト2以下のホロビトを1体選び、新しいラインに出してもよい。": "● When you summon this Horobito, if it's on Line 2–5, you may choose 1 Horobito with cost 2 or less from your hand and summon it onto a new Line.",
