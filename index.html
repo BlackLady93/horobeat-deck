@@ -520,7 +520,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.13.3</span>
+  <span class="ver">v1.13.4</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -589,7 +589,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.3</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.4</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -2347,6 +2347,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13.4", d:"2026/12/11", items:["拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],
+    en:["Added 3 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.3", d:"2026/12/10", items:["拡張パック第二弾「双重合身」の公開済みカード2種を追加（発売前のため仮）"],
     en:["Added 2 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.2", d:"2026/12/09", items:["PCで、カード一覧とデッキの中身を別々にスクロールできるように（絞り込みとデッキの枚数・コスト分布はいつも上に表示）","拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],

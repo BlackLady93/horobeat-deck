@@ -162,6 +162,9 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトのバトルが終わったとき、正面のホロビトのコストが8以下なら、このカードと正面のホロビトの一番上のカードを持ち主の手札に戻す。": "● When this Horobito's Battle ends, if the opposing Horobito's cost is 8 or less, return this card and the top card of the opposing Horobito to their owners' hands.",
+"●このホロビトのバトルが終わったとき、このバトルでワザを使っていたなら、自分の青のエナを2枚まで選び、未使用にする。": "● When this Horobito's Battle ends, if a Technique was used in this Battle, choose up to 2 of your Blue Energy and make them unused.",
+"●このホロビトがバトルに勝ったとき、自分にダウンしているハートがあるなら、このホロビトと自分のハートを回復する。": "● When this Horobito wins a Battle, if you have a Down Heart, Recover this Horobito and your Hearts.",
 "・自分の第1ラインにいる他のホロビトがバトルに勝ったなら、そのホロビトが相手プレイヤーに与えるダメージを+1する。": "- If another Horobito on your Line 1 wins a Battle, the damage it deals to the opponent is increased by 1.",
 "●このホロビトがバトルに勝ったとき、カードを1枚引き、相手は手札を1枚選んで捨てる。": "● When this Horobito wins a Battle, draw 1 card, and your opponent chooses 1 card from their hand and discards it.",
 "●このホロビトが出たとき、自分のエナを1枚選ぶ。それがコスト2以下の赤のホロビトなら、新しいラインに出す。そうでないなら墓地に置く。": "● When you summon this Horobito, choose 1 of your Energy. If it's a Red Horobito with cost 2 or less, summon it onto a new Line. Otherwise, put it into your Trash.",
