@@ -162,6 +162,11 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このワザを使ったとき、自分は手札をすべて捨てる。": "● When you use this Technique, discard your entire hand.",
+"●エナ詠み赤5（自分のエナゾーンに赤のエナが5枚以上あるなら、このワザは以下の効果を得る）": "● Energy Reading: Red 5 (If you have 5 or more Red Energy in your Energy Zone, this Technique gains the following ability.)",
+"・このワザのパワーを+2000する。": "- This Technique gets +2000 Power.",
+"●共鳴：マボロシ（このワザを使うホロビトの種族がマボロシであるなら、このワザは以下の効果を得る）": "● Resonance: Maboroshi (If the Horobito using this Technique is a Maboroshi, this Technique gains the following ability.)",
+"・このワザを使ったとき、自分のホロビト1体を選び、そのホロビトと自分のハートを回復する。その後、自分の赤のエナを1枚選び、未使用に戻す。": "- When you use this Technique, choose 1 of your Horobito and Recover it and your Hearts. Then choose 1 of your Red Energy and return it to unused.",
 "●このホロビトのバトルが終わったとき、正面のホロビトのコストが8以下なら、このカードと正面のホロビトの一番上のカードを持ち主の手札に戻す。": "● When this Horobito's Battle ends, if the opposing Horobito's cost is 8 or less, return this card and the top card of the opposing Horobito to their owners' hands.",
 "●このホロビトのバトルが終わったとき、このバトルでワザを使っていたなら、自分の青のエナを2枚まで選び、未使用にする。": "● When this Horobito's Battle ends, if a Technique was used in this Battle, choose up to 2 of your Blue Energy and make them unused.",
 "●このホロビトがバトルに勝ったとき、自分にダウンしているハートがあるなら、このホロビトと自分のハートを回復する。": "● When this Horobito wins a Battle, if you have a Down Heart, Recover this Horobito and your Hearts.",
