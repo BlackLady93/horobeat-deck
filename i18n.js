@@ -162,6 +162,9 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"・このホロビトが出たとき、このホロビトの下にカードが1枚以上あるなら、カードを1枚引く。": "- When you summon this Horobito, if there's 1 or more cards under it, draw 1 card.",
+"●自分が召喚フェイズを終えたとき、このホロビトの下にあるカードの枚数が正面のホロビトより多いなら、相手プレイヤーに1ダメージを与える。ただし、この効果でトドメは刺せない。": "● When you end your Summon Phase, if this Horobito has more cards under it than the opposing Horobito, deal 1 damage to the opponent. This effect can't deliver the finishing blow.",
+"●このホロビトのバトルが終わったとき、このホロビトの下にあるカードを2枚選び、墓地に置いてもよい。そうしないなら、このホロビトに1ダメージを与える。": "● When this Horobito's Battle ends, you may choose 2 cards under it and put them into your Trash. If you don't, deal 1 damage to this Horobito.",
 "●このワザを使ったとき、自分は手札をすべて捨てる。": "● When you use this Technique, discard your entire hand.",
 "●エナ詠み赤5（自分のエナゾーンに赤のエナが5枚以上あるなら、このワザは以下の効果を得る）": "● Energy Reading: Red 5 (If you have 5 or more Red Energy in your Energy Zone, this Technique gains the following ability.)",
 "・このワザのパワーを+2000する。": "- This Technique gets +2000 Power.",
@@ -313,7 +316,7 @@ const EN = {
   "まとめる": "Group", "全部並べる": "Show all", "未所持を赤く": "Mark missing", "未所持を赤く：ON": "Mark missing: ON", "画像を保存": "Save image", "閉じる": "Close",
   // 共有リンク
   // v1.13：カードタブの切り替え・お気に入り・並び順
-  "すべて": "All", "♡ お気に入り": "♡ Favorites", "♥ お気に入り": "♥ Favorite", "お気に入り": "Favorites", "新しい順": "Newest", "カードが入っていません": "This deck has no cards", "画像": "Image", "♡ お気に入りだけ": "♡ Favorites only", "♡をつけたカードがありません（カードタブや詳細の♡でつけられます）": "No favorites yet (tap ♡ on the Cards tab or in card details)",
+  "すべて": "All", "♡ お気に入り": "♡ Favorites", "♥ お気に入り": "♥ Favorite", "お気に入り": "Favorites", "新しい順": "Newest", "古い順": "Oldest", "コストが高い順": "Cost: high to low", "コストが低い順": "Cost: low to high", "パワーが高い順": "Power: high to low", "パワーが低い順": "Power: low to high", "名前順": "Name", "カードが入っていません": "This deck has no cards", "画像": "Image", "♡ お気に入りだけ": "♡ Favorites only", "♡をつけたカードがありません（カードタブや詳細の♡でつけられます）": "No favorites yet (tap ♡ on the Cards tab or in card details)",
   "タップ：詳細": "Tap: details", "♡：お気に入り": "♡: favorite", "カードの♡を押すと、ここにお気に入りが並びます": "Tap ♡ on a card to add it to your favorites",
   "共有": "Share", "Xでポスト": "Post on X", "リンクをコピー": "Copy link", "リンク": "Link", "リンクをコピーしました": "Link copied", "コピーできませんでした": "Couldn't copy",
   "画像は［画像を保存］してから、ポストに添付してください": "To add the image, use [Save image] and attach it to your post", "共有できませんでした": "Couldn't share",

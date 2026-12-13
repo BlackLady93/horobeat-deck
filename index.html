@@ -65,7 +65,8 @@ body:not(.m-build) header .ver{margin-left:auto}
 input[type=search],select,input[type=number]{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 input[type=search]{width:220px}
 input[type=number]{width:54px}
-.resbar{padding:6px 14px;color:var(--muted);font-size:12px;display:flex;gap:12px;align-items:center}
+.resbar{padding:6px 14px;color:var(--muted);font-size:13px;display:flex;gap:12px;align-items:center}
+.resbar select{font-size:inherit}
 .resbar .sp{margin-left:auto}
 /* カードタブ：設定ができたことのお知らせ（1回閉じたら出さない） */
 .ctip{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:6px 14px 0;padding:8px 10px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;font-size:13px;line-height:1.5}
@@ -478,7 +479,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
   .filters .grp:first-child{display:none}
   .filters select{max-width:100%}
   .chip{padding:5px 12px}
-  .resbar{flex-wrap:wrap;padding:6px 12px}
+  .resbar{flex-wrap:wrap;padding:6px 12px;font-size:14px}
   .resbar .sp{margin-left:0}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px 20px;overflow:visible}
   .card .info{width:28px;height:28px}
@@ -520,7 +521,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.13.5</span>
+  <span class="ver">v1.13.6</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -589,7 +590,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.5</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.6</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -651,9 +652,12 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
       <span class="sp">並び順
         <select id="sort">
           <option value="new">新しい順</option>
-          <option value="cost">コスト</option>
-          <option value="power">パワー</option>
-          <option value="name">名前</option>
+          <option value="old">古い順</option>
+          <option value="costHi">コストが高い順</option>
+          <option value="cost">コストが低い順</option>
+          <option value="power">パワーが高い順</option>
+          <option value="powerLo">パワーが低い順</option>
+          <option value="name">名前順</option>
         </select>
       </span>
     </div>
@@ -1046,8 +1050,13 @@ function renderGrid(){
   const s = $("#sort").value;
   const cmp = {
     new:(a,b)=>NEWORD[a.id]-NEWORD[b.id],
-    cost:(a,b)=>a.cost-b.cost||a.type.localeCompare(b.type)||ORDER[a.id]-ORDER[b.id],
-    power:(a,b)=>b.power-a.power||a.cost-b.cost,
+    // 古い順：古い収録先から。同じ収録先の中はカード番号順
+    old:(a,b)=>((SET_RANK[b.set] ?? 99) - (SET_RANK[a.set] ?? 99)) || ORDER[a.id]-ORDER[b.id],
+    // 同じコスト・パワーの中は新しい順
+    costHi:(a,b)=>b.cost-a.cost||NEWORD[a.id]-NEWORD[b.id],
+    cost:(a,b)=>a.cost-b.cost||NEWORD[a.id]-NEWORD[b.id],
+    power:(a,b)=>b.power-a.power||NEWORD[a.id]-NEWORD[b.id],
+    powerLo:(a,b)=>a.power-b.power||NEWORD[a.id]-NEWORD[b.id],
     name:(a,b)=>a.name.localeCompare(b.name,"ja")
   }[s];
   list.sort(cmp); shown = list;
@@ -2347,6 +2356,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13.6", d:"2026/12/13", items:["並び順に「古い順」「コストが高い順」「パワーが低い順」を追加","件数と並び順の文字を少し大きく","拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],
+    en:["Added \"Oldest\", \"Cost: high to low\" and \"Power: low to high\" to Sort","Made the result count and Sort text a little larger","Added 3 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.5", d:"2026/12/12", items:["拡張パック第二弾「双重合身」の公開済みカード2種を追加（発売前のため仮）"],
     en:["Added 2 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.4", d:"2026/12/11", items:["拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],
