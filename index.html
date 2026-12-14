@@ -521,7 +521,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <button data-go="set" id="tSet">設定</button>
   </nav>
   <div class="note">クリック：追加　右クリック：削除　ⓘ：詳細 ／ 50枚ちょうど・同名4枚まで</div>
-  <span class="ver">v1.13.6</span>
+  <span class="ver">v1.13.7</span>
   <!-- スマホのデッキ構築中だけ：タブの代わりに出すバー -->
   <div class="bbar">
     <button type="button" class="btn" id="bbBack">← 一覧へ</button>
@@ -590,7 +590,7 @@ body.m-coll .card.lack .qty{background:var(--accent);color:#1b1306}
     <p class="notr">カード画像・カード情報の権利はタカラトミーにあります。非公式のファンツールです。<br>Card images and card information are the property of TOMY Company, Ltd. This is an unofficial fan-made tool.</p>
     <p class="en-only">英語訳はすべて非公式です。</p>
   </div>
-  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.6</span><br>Created by BlackLady93</p>
+  <p class="credit">HOROBEAT Fan Tools <span class="vv">v1.13.7</span><br>Created by BlackLady93</p>
 </section>
 <section id="eventPane">
   <h2>イベント検索</h2>
@@ -2356,6 +2356,8 @@ let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add
 /* ---------- 更新履歴 ---------- */
 // 新しいものを上に足していく（Xのメモと同じ内容）。v1.9 からは英語（en）も付ける
 const CHANGELOG = [
+  {v:"1.13.7", d:"2026/12/14", items:["大会「ホロビート大合戦 初陣」のプロモーションカード5種を追加（配布前のため仮）","コロコロコミック2027年1月号の付録「初双重 レオジン」を追加","拡張パック第二弾「双重合身」の公開済みカード2種を追加（発売前のため仮）"],
+    en:["Added 5 promo cards from the \"HOROBEAT Daigassen Uijin\" tournament (provisional)","Added \"First Double Leojin\" from the CoroCoro Comic January 2027 issue","Added 2 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.6", d:"2026/12/13", items:["並び順に「古い順」「コストが高い順」「パワーが低い順」を追加","件数と並び順の文字を少し大きく","拡張パック第二弾「双重合身」の公開済みカード3種を追加（発売前のため仮）"],
     en:["Added \"Oldest\", \"Cost: high to low\" and \"Power: low to high\" to Sort","Made the result count and Sort text a little larger","Added 3 more revealed cards from Booster Pack Vol.2 \"Double Overbeat\" (provisional)"]},
   {v:"1.13.5", d:"2026/12/12", items:["拡張パック第二弾「双重合身」の公開済みカード2種を追加（発売前のため仮）"],

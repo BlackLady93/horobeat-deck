@@ -162,6 +162,13 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトがダブルオーバービートで出たとき、相手のハートに1ダメージを与える。ただし、この効果でトドメは刺せない。": "● When this Horobito is summoned with Double Overbeat, deal 1 damage to the opponent's Hearts. This effect can't deliver the finishing blow.",
+"●このホロビトのバトルが終わったとき、自分のエナを1枚選び、未使用にする。": "● When this Horobito's Battle ends, choose 1 of your Energy and make it unused.",
+"●エナ詠み緑3（自分のエナゾーンに緑のエナが3枚以上あるなら、このワザは以下の効果を得る）": "● Energy Reading: Green 3 (If you have 3 or more Green Energy in your Energy Zone, this Technique gains the following ability.)",
+"・このホロビトの下にあるカード1種類につき、このワザのパワーを+1000する。": "- This Technique gets +1000 Power for each different card under this Horobito.",
+"（同名のカードは1種類として数える）": "(Cards with the same name count as one.)",
+"●このホロビトが出たとき、自分の墓地にあるワザを1枚選び、それを手札に戻してもよい。": "● When you summon this Horobito, you may choose 1 Technique in your Trash and return it to your hand.",
+"●このホロビトが出たとき、自分の使用済みのエナを1枚選び、未使用にする。その後、自分の召喚フェイズ中なら、フェイズを終了する。": "● When you summon this Horobito, choose 1 of your used Energy and make it unused. Then, if it's your Summon Phase, end that phase.",
 "・このホロビトが出たとき、このホロビトの下にカードが1枚以上あるなら、カードを1枚引く。": "- When you summon this Horobito, if there's 1 or more cards under it, draw 1 card.",
 "●自分が召喚フェイズを終えたとき、このホロビトの下にあるカードの枚数が正面のホロビトより多いなら、相手プレイヤーに1ダメージを与える。ただし、この効果でトドメは刺せない。": "● When you end your Summon Phase, if this Horobito has more cards under it than the opposing Horobito, deal 1 damage to the opponent. This effect can't deliver the finishing blow.",
 "●このホロビトのバトルが終わったとき、このホロビトの下にあるカードを2枚選び、墓地に置いてもよい。そうしないなら、このホロビトに1ダメージを与える。": "● When this Horobito's Battle ends, you may choose 2 cards under it and put them into your Trash. If you don't, deal 1 damage to this Horobito.",
@@ -222,6 +229,8 @@ const SETS_EN = {
   "大合戦ホロモーションパック 一の巻": "Holomotion Pack Vol.1",
   "ホロビート名人戦 優勝賞": "HOROBEAT Meijin-sen Winner Prize",
   "「ホロビート」コミックス1巻 付録": "HOROBEAT Comics Vol.1 Bonus",
+  "ホロビート大合戦 初陣（配布前・仮）": "HOROBEAT Daigassen Uijin Promo (pre-release)",
+  "コロコロコミック2027年1月号 付録": "CoroCoro Comic Jan 2027 Bonus",
   "PRカード": "Promo Cards",
 };
 window.setLabel = name => lang === "en" && SETS_EN[name] ? `${name} / ${SETS_EN[name]}` : name;
