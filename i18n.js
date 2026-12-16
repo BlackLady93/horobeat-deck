@@ -162,6 +162,7 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトがダブルオーバービートで出たとき、自分の山札の上から3枚を自分のエナゾーンに使用済みで置く。その後、自分のエナを2枚選び、手札に戻す。": "\u25cf When this Horobito is summoned with Double Overbeat, put the top 3 cards of your deck into your Energy Zone used. Then choose 2 of your Energy and return them to your hand.",
 "●このホロビトがダブルオーバービートで出たとき、相手のハートに1ダメージを与える。ただし、この効果でトドメは刺せない。": "● When this Horobito is summoned with Double Overbeat, deal 1 damage to the opponent's Hearts. This effect can't deliver the finishing blow.",
 "●このホロビトのバトルが終わったとき、自分のエナを1枚選び、未使用にする。": "● When this Horobito's Battle ends, choose 1 of your Energy and make it unused.",
 "●エナ詠み緑3（自分のエナゾーンに緑のエナが3枚以上あるなら、このワザは以下の効果を得る）": "● Energy Reading: Green 3 (If you have 3 or more Green Energy in your Energy Zone, this Technique gains the following ability.)",
