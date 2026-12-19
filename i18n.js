@@ -162,6 +162,10 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトの下にあるカード1種類につき、パワーを+3000し、その種類に応じて以下の効果を得る。": "● For each different card under this Horobito, it gets +3000 Power, and it gains the following abilities depending on that number.",
+"・2種類以上：このホロビトは相手の「バトルラインを離れる効果」を受けない。": "- 2 or more: This Horobito isn't affected by your opponent's \"leave the Battle Line\" effects.",
+"・4種類以上：トリプルダメージ": "- 4 or more: Triple Damage",
+"（トリプルダメージを持つホロビトがバトルに勝ったなら、相手プレイヤーに1ではなく3ダメージを与える）": "(If a Horobito with Triple Damage wins a Battle, it deals 3 damage to the opponent instead of 1.)",
 "●このホロビトが回復したとき、カードを1枚引く。": "● When this Horobito is Recovered, draw 1 card.",
 "（ダウンしていなくても発動する）": "(This activates even if it isn't Down.)",
 "●エナ詠み赤5（自分のエナゾーンに赤のエナが5枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Red 5 (If you have 5 or more Red Energy in your Energy Zone, this Horobito gains the following ability.)",
