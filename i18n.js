@@ -162,6 +162,9 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトが《じゃんぷぅ》以外にオーバービートされたとき、カードを1枚引く。": "● When a Horobito other than 《じゃんぷぅ》 (Janpuu) is summoned onto this Horobito with Overbeat, draw 1 card.",
+"●共鳴：ユルフワ（このワザを使うホロビトの種族がユルフワであるなら、このワザは以下の効果を得る）": "● Resonance: Yurufuwa (If the Horobito using this Technique is a Yurufuwa, this Technique gains the following ability.)",
+"・このワザを使ったとき、このホロビトを回復し、このホロビトの下にあるカード1種類につき、カードを1枚引く。その後、このカードをこのホロビトの一番下に置く。": "- When you use this Technique, Recover this Horobito and draw 1 card for each different card under it. Then put this card underneath this Horobito, below any cards already there.",
 "●このホロビトの下にあるカード1種類につき、パワーを+3000し、その種類に応じて以下の効果を得る。": "● For each different card under this Horobito, it gets +3000 Power, and it gains the following abilities depending on that number.",
 "・2種類以上：このホロビトは相手の「バトルラインを離れる効果」を受けない。": "- 2 or more: This Horobito isn't affected by your opponent's \"leave the Battle Line\" effects.",
 "・4種類以上：トリプルダメージ": "- 4 or more: Triple Damage",
