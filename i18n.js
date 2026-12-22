@@ -162,6 +162,9 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●エナ詠み赤7（自分のエナゾーンに赤のエナが7枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Red 7 (If you have 7 or more Red Energy in your Energy Zone, this Horobito gains the following ability.)",
+"・このホロビトのバトルが終わったとき、相手プレイヤーに1ダメージを与える。": "- When this Horobito's Battle ends, deal 1 damage to the opponent.",
+"（トドメもさせる）": "(This effect can deliver the finishing blow.)",
 "●自分の召喚フェイズが始まるとき、自分の他のギャングのホロビトを1体選び、1ダメージを与えてもよい。そうしたなら、カードを1枚引く。この効果でそのホロビトが破壊されるなら、その一番上のカードを墓地に置くかわりに自分のエナゾーンに使用済みで置く。": "● At the start of your Summon Phase, you may choose 1 of your other Gang Horobito and deal 1 damage to it. If you do, draw 1 card. If that Horobito would be destroyed by this effect, put its top card into your Energy Zone as used instead of putting it into your Trash.",
 "●このホロビトが《じゃんぷぅ》以外にオーバービートされたとき、カードを1枚引く。": "● When a Horobito other than 《じゃんぷぅ》 (Janpuu) is summoned onto this Horobito with Overbeat, draw 1 card.",
 "●共鳴：ユルフワ（このワザを使うホロビトの種族がユルフワであるなら、このワザは以下の効果を得る）": "● Resonance: Yurufuwa (If the Horobito using this Technique is a Yurufuwa, this Technique gains the following ability.)",
