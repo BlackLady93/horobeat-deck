@@ -162,6 +162,11 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトが出たとき、自分の山札の上から5枚を見る。その中からダブルオーバービートを持つカードを1枚見せ、手札に加えてもよい。残りを好きな順で山札の一番下に置く。": "● When you summon this Horobito, look at the top 5 cards of your deck. You may reveal 1 card with Double Overbeat from among them and put it into your hand. Put the rest on the bottom of your deck in any order.",
+"●正面のホロビトはバリアを失う。": "● The opposing Horobito loses its Barrier.",
+"（このホロビトが正面にいる間のみ失う）": "(It loses its Barrier only while this Horobito is opposing it.)",
+"●エナ詠み緑5（自分のエナゾーンに緑のエナが5枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Green 5 (If you have 5 or more Green Energy in your Energy Zone, this Horobito gains the following ability.)",
+"・自分がこのラウンド先手なら、自分のすべてのブラッドのホロビトのパワーを+2000する。": "- If you go first this Round, all of your Blood Horobito get +2000 Power.",
 "●エナ詠み赤7（自分のエナゾーンに赤のエナが7枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Red 7 (If you have 7 or more Red Energy in your Energy Zone, this Horobito gains the following ability.)",
 "・このホロビトのバトルが終わったとき、相手プレイヤーに1ダメージを与える。": "- When this Horobito's Battle ends, deal 1 damage to the opponent.",
 "（トドメもさせる）": "(This effect can deliver the finishing blow.)",
