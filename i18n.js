@@ -162,6 +162,8 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●このホロビトがコスト5以上のホロビトにオーバービートされたとき、このカードを手札に戻してもよい。": "● When a Horobito with cost 5 or more is summoned onto this Horobito with Overbeat, you may return this card to your hand.",
+"・このホロビトのバトルが終わったとき、相手のホロビトのみがいるラインを1つ選び、そのラインに移動してもよい。": "- When this Horobito's Battle ends, you may choose a Line that has only an opponent's Horobito and move this Horobito to that Line.",
 "●このホロビトが出たとき、自分の山札の上から5枚を見る。その中からダブルオーバービートを持つカードを1枚見せ、手札に加えてもよい。残りを好きな順で山札の一番下に置く。": "● When you summon this Horobito, look at the top 5 cards of your deck. You may reveal 1 card with Double Overbeat from among them and put it into your hand. Put the rest on the bottom of your deck in any order.",
 "●正面のホロビトはバリアを失う。": "● The opposing Horobito loses its Barrier.",
 "（このホロビトが正面にいる間のみ失う）": "(It loses its Barrier only while this Horobito is opposing it.)",
