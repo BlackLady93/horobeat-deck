@@ -162,6 +162,10 @@ window.EFFECT_EN = {
 "●このホロビトにはオーバービートできない。": "● You can't Overbeat onto this Horobito.",
 "●このホロビトが出たとき、カードを2枚引く。": "● When you summon this Horobito, draw 2 cards.",
 // ---- HB-BP02（発売前・仮） ----
+"●エナ詠み青10（自分のエナゾーンに青のエナが10枚以上あるなら、このホロビトは以下の効果を得る）": "● Energy Reading: Blue 10 (If you have 10 or more Blue Energy in your Energy Zone, this Horobito gains the following abilities.)",
+"・このホロビトのバトルが終わったとき、このホロビトを破壊する。": "- When this Horobito's Battle ends, destroy this Horobito.",
+"・このホロビトは必ずバトルに勝つ。": "- This Horobito always wins its Battles.",
+"（バトルしている両方のホロビトが効果により勝つなら、かわりにそのバトルは引き分けになる）": "(If both Horobito in a Battle would win by an effect, that Battle is a Draw instead.)",
 "●このホロビトがバトルに勝ったとき、このホロビトより後ろのラインにいるすべての相手のホロビトに1ダメージを与える。": "● When this Horobito wins a Battle, deal 1 damage to each of your opponent's Horobito on the Lines behind this Horobito.",
 "（勝ったときの効果は、トリガーより先に発動する）": "(\"When it wins\" abilities activate before Triggers.)",
 "●ホロビトの効果によりこのホロビトのパワーが上がるなら、かわりに2倍上がる。": "● If this Horobito's Power would be increased by a Horobito's effect, it is increased by twice that amount instead.",
